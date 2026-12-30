@@ -1,0 +1,25 @@
+LANTERNES DE BRUME - version 1.3.1 - un jeu du P'tit Fournil Games (Bunkzom), 2026
+
+CRÉATIONS ORIGINALES
+Créatures, héros, arbres, terrain, histoires et textes : créés pour ce jeu, avec l'assistance d'une IA.
+
+GRAPHISMES LIBRES (CC0 1.0, domaine public)
+Personnages secondaires, maisons, lanternes, décors : Kay Lousberg, KayKit - https://kaylousberg.com
+Rochers, ruines, plantes : Kenney - https://kenney.nl
+
+MUSIQUES DU JEU (CC0 1.0, domaine public, via https://opengameart.org)
+Juhani Junkala : A Place I Call Home ; Encounter With The Witches ; Army Approaching ; Whispers From Beyond ; Prairie Nights ; Tha'el Mines ; Ancient Evil Awakens
+RandomMind : Medieval: The Old Tower Inn ; Fantasy: Rising Moon
+Jonathan So : Fields of Ice
+
+MUSIQUES À DÉBLOQUER
+"Phoenix", "Fate and Fortune", "Clarion", "Song of the Forge", "And Then We Rest", "Hyperion" par Scott Buckley - https://www.scottbuckley.com.au
+Licence CC BY 4.0 - https://creativecommons.org/licenses/by/4.0/ (fichiers réencodés pour le jeu)
+"Apocalypse" (grand_project), "Post Apocalypse" (SoulProdMusic), "We Must Rebuild" (Kaazoom) - Pixabay, licence de contenu Pixabay - https://pixabay.com/service/license-summary/
+
+VOIX DE SYNTHÈSE
+Supertonic 3, par Supertone Inc. - modèle sous licence BigScience Open RAIL-M
+https://huggingface.co/Supertone/supertonic-3
+
+LOGICIEL
+PeerJS (jeu en ligne), licence MIT - https://peerjs.com

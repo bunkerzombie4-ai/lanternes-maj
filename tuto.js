@@ -1,0 +1,74 @@
+// Tuto Xbox : son, manette, plein écran. Chaque étape se coche quand elle est faite.
+(()=>{
+if(!/Xbox/i.test(navigator.userAgent)&&!/[?&]xbox/.test(location.search))return;
+window.__console=true;
+let box=null,fait,sel,padAt,curAt,raf,prev=[],ouvertA,msg;
+const plein=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+const css=`#tuto{position:fixed;inset:0;z-index:60;background:#0b1430ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;padding:1vh 1vw;font-family:Trebuchet MS,sans-serif;color:#fff3da;text-align:center}
+#tuto h2{font:bold 3.4vmin Georgia,serif;color:#ffd98a;margin:0;font-size:4.6vmin}
+#tuto .cols{display:flex;gap:1.4vw;width:100%;justify-content:center}
+#tuto .et{width:31%;max-width:44vmin;background:#121d33;border:.45vmin solid #4a628a;border-radius:1.6vmin;padding:1.4vmin;display:flex;flex-direction:column;align-items:center;gap:1vmin;opacity:.55}
+#tuto .et.on{border-color:#ffd23c;opacity:1;animation:tu 1s infinite alternate}@keyframes tu{to{box-shadow:0 0 3vmin #ffd23c}}
+#tuto .et.ok{border-color:#5be36a;opacity:1}
+#tuto b{font-size:3.2vmin;color:#ffd98a}#tuto .ok b{color:#8f8}
+#tuto p{margin:0;font-size:2.5vmin;line-height:1.35;min-height:10.2vmin}
+#tuto .im{position:relative;width:100%;aspect-ratio:16/10;border-radius:1vmin;overflow:hidden;background:#000 url(img/tuto.jpg) center/cover}
+#tuto .fl{position:absolute;left:54%;top:46%;width:5vmin;animation:fl .7s infinite alternate}@keyframes fl{to{transform:translate(1vmin,1vmin)}}
+#tuto .rond{position:absolute;width:6.4vmin;height:6.4vmin;border-radius:50%;display:grid;place-items:center;font-weight:bold;font-size:3.6vmin;color:#fff}
+#tuto .menu{position:absolute;right:4%;bottom:6%;width:74%;background:#2a2634;border:1px solid #888;border-radius:1vmin;padding:.7vmin;font-size:2.1vmin;text-align:center}
+#tuto .menu span{display:block;background:#4a4658;border:.3vmin solid #ffd23c;border-radius:.6vmin;padding:.5vmin}#tuto .menu i{display:block;color:#aaa;font-style:normal;padding:.3vmin}
+#tuto .tour{animation:tour 1.4s infinite}@keyframes tour{0%{box-shadow:0 0 0 0 #ffd23c}100%{box-shadow:0 0 0 2.4vmin #ffd23c00}}
+#tuto .coche{font-size:5vmin;color:#5be36a;min-height:6vmin;line-height:6vmin}
+#tuto .btns{display:flex;gap:2vw;min-height:7vmin}
+#tuto button{font:bold 3vmin Trebuchet MS,sans-serif;background:#26395a;color:#fff;border:.45vmin solid #4a628a;border-radius:1.2vmin;padding:1.2vmin 3vmin;cursor:pointer}
+#tuto button.sel{background:#8a5a20;border-color:#ffd23c;box-shadow:0 0 2vmin #ffb030}
+#tuto .avis{font-size:2.4vmin;color:#ffd86a;min-height:3vmin}
+#tuto .passer{position:absolute;right:2vw;bottom:2vh;font-size:2.4vmin;padding:.8vmin 2vmin}`;
+const fleche='<svg class="fl" viewBox="-2 -2 26 36"><path d="M0 0V26L7 20L12 31L17 29L12 18H21Z" fill="#fff" stroke="#111" stroke-width="2"/></svg>';
+const T=[['1 · LE SON','Mets le curseur sur le jeu<br>et appuie sur <b>A</b>',fleche+'<div class="rond" style="right:5%;bottom:7%;background:#2fa33a">A</div>'],
+  ['2 · LA MANETTE','Curseur sur le jeu, maintiens <b>☰</b>,<br>choisis « Contrôles de jeu »<br>et valide avec <b>A</b>','<div class="menu"><span>Utiliser les contrôles de jeu</span><i>Actualiser</i></div><div class="rond tour" style="left:4%;bottom:8%;background:#222">☰</div>'],
+  ['3 · PLEIN ÉCRAN','Avec la manette, choisis<br>le bouton en bas<br>et appuie sur <b>A</b>','<div class="rond" style="left:50%;top:50%;width:70%;height:24%;transform:translate(-50%,-50%);border-radius:1vmin;background:#8a5a20;border:.4vmin solid #ffd23c;font-size:2.8vmin">⛶ Plein écran</div>']];
+const etape=()=>!fait[0]?0:!fait[1]?1:!fait[2]?2:3;
+const actions=()=>{const e=etape();return e===3?[['fin','CONTINUER ▶']]:e===2?[['fs','⛶ PLEIN ÉCRAN'],['fin','Rester en petit']]:[];};
+let vu='';
+function dessine(){
+  if(!box)return;const e=etape(),a=actions();sel=Math.min(sel,Math.max(0,a.length-1));
+  const k=fait.join()+sel+msg;if(k===vu)return;vu=k;
+  box.querySelectorAll('.et').forEach((d,i)=>{d.className='et'+(fait[i]?' ok':i===e?' on':'');d.querySelector('.coche').textContent=fait[i]?'✔':'';});
+  box.querySelector('h2').textContent=e===3?'C’est prêt, bonne aventure !':'SUR XBOX : 3 ÉTAPES AVANT DE JOUER';
+  box.querySelector('.btns').innerHTML=a.map((x,i)=>'<button data-a="'+x[0]+'"'+(i===sel?' class="sel"':'')+'>'+x[1]+'</button>').join('');
+  box.querySelector('.avis').textContent=msg;
+}
+function faire(a){
+  if(a==='fin'){fermer();return;}
+  const el=document.documentElement,go=el.requestFullscreen||el.webkitRequestFullscreen;
+  const non=()=>{msg='Refusé avec la manette : reprends le curseur (maintiens ☰) et clique sur le bouton.';dessine();};
+  if(!go){non();return;}try{go.call(el)?.catch(non);}catch{non();}
+}
+function boucle(){
+  if(!box)return;raf=requestAnimationFrame(boucle);
+  let l=[];try{l=[...(navigator.getGamepads?.()||[])].filter(Boolean);}catch{}
+  const b=[],gp=l[0];if(gp){gp.buttons.forEach((x,i)=>b[i]=x.pressed);if(gp.axes[0]<-.6)b[14]=true;if(gp.axes[0]>.6)b[15]=true;}
+  const neuf=i=>b[i]&&!prev[i];
+  if(performance.now()-ouvertA>600){
+    if(b.some((v,i)=>v&&i!==9))padAt=performance.now();
+    if(padAt>0&&padAt>curAt+400)fait[0]=fait[1]=true; // le curseur ne bouge plus : on est en mode manette
+    if(plein())fait[2]=true;
+    const a=actions();
+    if(a.length){if(neuf(14))sel=0;if(neuf(15))sel=a.length-1;if(neuf(0)&&a[sel])faire(a[sel][0]);}
+  }
+  prev=b;dessine();
+}
+function fermer(){cancelAnimationFrame(raf);box.remove();box=null;setTimeout(()=>window.__tuto=false,300);}
+window.ouvrirTuto=()=>{
+  if(box)return;fait=[false,false,false];sel=0;padAt=0;curAt=0;msg='';vu='';prev=[];ouvertA=performance.now();window.__tuto=true;
+  box=document.createElement('div');box.id='tuto';
+  box.innerHTML='<style>'+css+'</style><h2></h2><div class="cols">'+T.map(t=>'<div class="et"><b>'+t[0]+'</b><p>'+t[1]+'</p><div class="im">'+t[2]+'</div><div class="coche"></div></div>').join('')+'</div><div class="btns"></div><div class="avis"></div><button class="passer" data-a="fin">Passer ▶</button>';
+  document.body.appendChild(box);
+  box.addEventListener('click',e=>{e.stopPropagation();const x=e.target.closest('[data-a]');if(x)faire(x.dataset.a);});
+  box.addEventListener('pointerdown',()=>{fait[0]=true;curAt=performance.now();});
+  box.addEventListener('pointermove',()=>{curAt=performance.now();});
+  dessine();raf=requestAnimationFrame(boucle);
+};
+addEventListener('keydown',e=>{if(box){e.preventDefault();e.stopImmediatePropagation();}},true);
+})();

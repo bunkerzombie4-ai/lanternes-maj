@@ -2,7 +2,6 @@
 (()=>{
 // la Xbox ne se présente pas toujours comme telle : on le montre aussi sur tout écran non tactile (« Passer » sur ordinateur)
 if(/Android|iPhone|iPad/i.test(navigator.userAgent))return;
-if(!/Xbox/i.test(navigator.userAgent)&&!/[?&]xbox/.test(location.search)&&matchMedia('(pointer:coarse)').matches)return;
 window.__console=true;
 let box=null,fait,sel,padAt,curAt,raf,prev=[],ouvertA,msg;
 const plein=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
@@ -73,4 +72,6 @@ window.ouvrirTuto=()=>{
   dessine();raf=requestAnimationFrame(boucle);
 };
 addEventListener('keydown',e=>{if(box){e.preventDefault();e.stopImmediatePropagation();}},true);
+// dès le démarrage (après le logo du studio), sans attendre le chargement du jeu
+if(!/[?&]test/.test(location.search))setTimeout(()=>window.ouvrirTuto(),3800);
 })();

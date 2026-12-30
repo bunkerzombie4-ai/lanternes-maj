@@ -3,6 +3,7 @@
 // la Xbox ne se présente pas toujours comme telle : on le montre aussi sur tout écran non tactile (« Passer » sur ordinateur)
 if(/Android|iPhone|iPad/i.test(navigator.userAgent))return;
 window.__console=true;
+if(/[?&]moitie=/.test(location.search))return;
 let box=null,fait,sel,padAt,curAt,raf,prev=[],ouvertA,msg;
 const plein=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
 const css=`#tuto{position:fixed;inset:0;z-index:60;background:#0b1430ee;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.6vh;padding:1vh 1vw;font-family:Trebuchet MS,sans-serif;color:#fff3da;text-align:center}

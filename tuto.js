@@ -27,10 +27,11 @@ const css=`#tuto{position:fixed;inset:0;z-index:60;background:#0b1430ee;display:
 #tuto .passer{position:absolute;right:2vw;bottom:2vh;font-size:2.4vmin;padding:.8vmin 2vmin}`;
 const fleche='<svg class="fl" viewBox="-2 -2 26 36"><path d="M0 0V26L7 20L12 31L17 29L12 18H21Z" fill="#fff" stroke="#111" stroke-width="2"/></svg>';
 const T=[['1 · LE SON','Mets le curseur sur le jeu<br>et appuie sur <b>A</b>',fleche+'<div class="rond" style="right:5%;bottom:7%;background:#2fa33a">A</div>'],
-  ['2 · LA MANETTE','Curseur sur le jeu, maintiens <b>☰</b>,<br>choisis « Contrôles de jeu »<br>et valide avec <b>A</b>','<div class="menu"><span>Utiliser les contrôles de jeu</span><i>Actualiser</i></div><div class="rond tour" style="left:4%;bottom:8%;background:#222">☰</div>'],
+  ['2 · LA MANETTE','Curseur sur le jeu, maintiens <b>☰</b>,<br>choisis « Contrôles de jeu »<br>et valide avec <b>A</b>.<br>Puis appuie encore sur <b>A</b>','<div class="menu"><span>Utiliser les contrôles de jeu</span><i>Actualiser</i></div><div class="rond tour" style="left:4%;bottom:8%;background:#222">☰</div>'],
   ['3 · PLEIN ÉCRAN','Avec la manette, choisis<br>le bouton en bas<br>et appuie sur <b>A</b>','<div class="rond" style="left:50%;top:50%;width:70%;height:24%;transform:translate(-50%,-50%);border-radius:1vmin;background:#8a5a20;border:.4vmin solid #ffd23c;font-size:2.8vmin">⛶ Plein écran</div>']];
 const etape=()=>!fait[0]?0:!fait[1]?1:!fait[2]?2:3;
-const actions=()=>{const e=etape();return e===3?[['fin','CONTINUER ▶']]:e===2?[['fs','⛶ PLEIN ÉCRAN'],['fin','Rester en petit']]:[];};
+// les boutons sont toujours là : si une étape n'est pas détectée, on n'est jamais bloqué
+const actions=()=>etape()===3?[['fin','CONTINUER ▶']]:[['fs','⛶ PLEIN ÉCRAN'],['fin','JOUER ▶']];
 let vu='';
 function dessine(){
   if(!box)return;const e=etape(),a=actions();sel=Math.min(sel,Math.max(0,a.length-1));
@@ -49,14 +50,15 @@ function faire(a){
 function boucle(){
   if(!box)return;raf=requestAnimationFrame(boucle);
   let l=[];try{l=[...(navigator.getGamepads?.()||[])].filter(Boolean);}catch{}
-  const b=[],gp=l[0];if(gp){gp.buttons.forEach((x,i)=>b[i]=x.pressed);if(gp.axes[0]<-.6)b[14]=true;if(gp.axes[0]>.6)b[15]=true;}
+  const b=[],gp=l[0];if(gp){gp.buttons.forEach((x,i)=>b[i]=x.pressed);if(gp.axes[0]<-.6)b[14]=true;if(gp.axes[0]>.6)b[15]=true;if(Math.abs(gp.axes[1])>.6)b[12]=true;}
   const neuf=i=>b[i]&&!prev[i];
   if(performance.now()-ouvertA>600){
     if(b.some((v,i)=>v&&i!==9))padAt=performance.now();
+    const pret=fait[1]; // le premier appui sert à reconnaître la manette, il ne valide rien
     if(padAt>0&&padAt>curAt+400)fait[0]=fait[1]=true; // le curseur ne bouge plus : on est en mode manette
     if(plein())fait[2]=true;
     const a=actions();
-    if(a.length){if(neuf(14))sel=0;if(neuf(15))sel=a.length-1;if(neuf(0)&&a[sel])faire(a[sel][0]);}
+    if(pret){if(neuf(14))sel=0;if(neuf(15))sel=a.length-1;if(neuf(0)&&a[sel])faire(a[sel][0]);}
   }
   prev=b;dessine();
 }

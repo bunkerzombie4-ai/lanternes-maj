@@ -1,6 +1,8 @@
 // Tuto Xbox : son, manette, plein écran. Chaque étape se coche quand elle est faite.
 (()=>{
-if(!/Xbox/i.test(navigator.userAgent)&&!/[?&]xbox/.test(location.search))return;
+// la Xbox ne se présente pas toujours comme telle : on le montre aussi sur tout écran non tactile (« Passer » sur ordinateur)
+if(/Android|iPhone|iPad/i.test(navigator.userAgent))return;
+if(!/Xbox/i.test(navigator.userAgent)&&!/[?&]xbox/.test(location.search)&&matchMedia('(pointer:coarse)').matches)return;
 window.__console=true;
 let box=null,fait,sel,padAt,curAt,raf,prev=[],ouvertA,msg;
 const plein=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);

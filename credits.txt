@@ -23,3 +23,5 @@ https://huggingface.co/Supertone/supertonic-3
 
 LOGICIEL
 PeerJS (jeu en ligne), licence MIT - https://peerjs.com
+
+Polices du titre : Cinzel et Cinzel Decorative, de Natanael Gama (licence SIL OFL 1.1).

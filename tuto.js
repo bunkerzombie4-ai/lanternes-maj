@@ -1,4 +1,4 @@
-// Tuto Xbox : son, manette, plein écran. Chaque étape se coche quand elle est faite.
+// Tuto navigateur sur console : son, manette, plein écran. Chaque étape se coche quand elle est faite.
 (()=>{
 // la Xbox ne se présente pas toujours comme telle : on le montre aussi sur tout écran non tactile (« Passer » sur ordinateur)
 if(/Android|iPhone|iPad/i.test(navigator.userAgent))return;
@@ -38,7 +38,7 @@ function dessine(){
   if(!box)return;const e=etape(),a=actions();sel=Math.min(sel,Math.max(0,a.length-1));
   const k=fait.join()+sel+msg;if(k===vu)return;vu=k;
   box.querySelectorAll('.et').forEach((d,i)=>{d.className='et'+(fait[i]?' ok':i===e?' on':'');d.querySelector('.coche').textContent=fait[i]?'✔':'';});
-  box.querySelector('h2').textContent=e===3?'C’est prêt, bonne aventure !':'SUR XBOX : 3 ÉTAPES AVANT DE JOUER';
+  box.querySelector('h2').textContent=e===3?'C’est prêt, bonne aventure !':'DEPUIS UN NAVIGATEUR SUR CONSOLE : 3 ÉTAPES';
   box.querySelector('.btns').innerHTML=a.map((x,i)=>'<button data-a="'+x[0]+'"'+(i===sel?' class="sel"':'')+'>'+x[1]+'</button>').join('');
   box.querySelector('.avis').textContent=msg;
 }

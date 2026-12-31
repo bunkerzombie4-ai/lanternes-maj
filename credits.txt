@@ -1,4 +1,4 @@
-LANTERNES DE BRUME - version 1.6 - un jeu du P'tit Fournil Games (Bunkzom), 2026
+LANTERNES DE BRUME - version 1.7 - un jeu du P'tit Fournil Games (Bunkzom), 2026
 
 CRÉATIONS ORIGINALES
 Créatures, héros, arbres, terrain, histoires et textes : créés pour ce jeu, avec l'assistance d'une IA.

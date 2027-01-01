@@ -318,6 +318,19 @@ body.duel #ui .panel{position:fixed;left:.4rem;right:.4rem;bottom:.4rem;top:auto
 body.duel #ui .panel h2{font-size:.95rem;margin:.1rem 0 .3rem}
 
 @media (orientation:portrait){.evo .fan{left:2vw;bottom:2vh;width:34vw}.evo .fan.p1{left:auto;right:2vw}.evo .fan img{height:20vh}}
+
+.trouvaille{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,4,18,.72);z-index:60;pointer-events:auto;padding:1.5vh 2vw}
+.trouvaille .fiche{width:min(30rem,94vw);max-height:96vh;overflow:auto;background:#1d1830;border:3px solid #ffd860;border-radius:1rem;padding:1.4vh 1rem;text-align:center;color:#fff;box-shadow:0 0 40px rgba(255,216,96,.45)}
+.trouvaille .tete{color:#ffd860;font-weight:700}
+.trouvaille .vue img{max-width:100%;max-height:36vh;border-radius:.6rem;margin-top:.8vh}
+.trouvaille h3{margin:.8vh 0 0;font-size:1.25rem}
+.trouvaille p{margin:.6vh 0}
+.trouvaille .gains{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.trouvaille .gains span{background:#332b52;border-radius:1rem;padding:.2rem .7rem}
+.trouvaille .ami{display:flex;align-items:center;justify-content:center;gap:.5rem;color:#ffe9a0;margin-top:.5vh}
+.trouvaille .ami img{height:12vh;max-height:5rem}
+.trouvaille .suite{opacity:.8;font-size:.9rem;margin-top:.6vh}
+.trouvaille small{display:block;margin-top:.6vh;opacity:.7}
 </style></head><body>
 <canvas id="c"></canvas><div id="titlefx"><div class="embers"><i style="left:7%;animation-delay:-0.0s;animation-duration:5s"></i><i style="left:44%;animation-delay:-1.7s;animation-duration:6s"></i><i style="left:81%;animation-delay:-3.4s;animation-duration:7s"></i><i style="left:18%;animation-delay:-5.1s;animation-duration:8s"></i><i style="left:55%;animation-delay:-6.8s;animation-duration:5s"></i><i style="left:92%;animation-delay:-1.5s;animation-duration:6s"></i><i style="left:29%;animation-delay:-3.2s;animation-duration:7s"></i><i style="left:66%;animation-delay:-4.9s;animation-duration:8s"></i><i style="left:3%;animation-delay:-6.6s;animation-duration:5s"></i><i style="left:40%;animation-delay:-1.3s;animation-duration:6s"></i><i style="left:77%;animation-delay:-3.0s;animation-duration:7s"></i><i style="left:14%;animation-delay:-4.7s;animation-duration:8s"></i><i style="left:51%;animation-delay:-6.4s;animation-duration:5s"></i><i style="left:88%;animation-delay:-1.1s;animation-duration:6s"></i><i style="left:25%;animation-delay:-2.8s;animation-duration:7s"></i><i style="left:62%;animation-delay:-4.5s;animation-duration:8s"></i><i style="left:99%;animation-delay:-6.2s;animation-duration:5s"></i><i style="left:36%;animation-delay:-0.9s;animation-duration:6s"></i></div><div class="logo"><b>Lanternes</b><span>de Brume</span></div><p>90 créatures · 4 légendes · à deux</p></div><div id="ui"></div>
 <div id="touch"><div id="stick"><div id="knob"></div></div><button id="ta">A</button><button id="tm">⚙</button><button id="tbag" aria-label="Inventaire"></button></div>

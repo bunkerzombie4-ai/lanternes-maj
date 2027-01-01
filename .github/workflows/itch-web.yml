@@ -1,0 +1,28 @@
+name: Envoi du jeu navigateur vers itch.io
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: itch-web
+  cancel-in-progress: true
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Envoyer le jeu
+        run: |
+          if [ -z "$BUTLER_API_KEY" ]; then
+            echo "::error::Secret BUTLER_API_KEY absent : rien n'a été envoyé."
+            exit 1
+          fi
+          curl -fsSL -o /tmp/butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q /tmp/butler.zip -d /tmp/butler-bin
+          chmod +x /tmp/butler-bin/butler
+          rsync -a --exclude .git --exclude .github ./ /tmp/jeu/
+          /tmp/butler-bin/butler push /tmp/jeu bunkzom/lanterne:html5 --userversion "$(sed -n 's/^nom=//p' maj.txt)"

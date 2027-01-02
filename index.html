@@ -395,6 +395,41 @@ body.tall .panel.saisie{flex-direction:column;gap:.5rem}
 #tmount[hidden]{display:none}
 body.lefty #tmount{right:auto;left:9.6rem}
 body.inbattle #tmount,body.pad #tmount,body.nostick #tmount,body.panel-open #tmount,body.indialog #tmount,body:not(.touch) #tmount{display:none!important}
+
+/* le coin des amis : panneaux de jeux, d'habits et d'amis */
+#coin .cb{flex-wrap:wrap;gap:.6rem}
+#coin .pan{position:absolute;right:.6rem;top:.6rem;bottom:.6rem;width:58%;overflow-y:auto;touch-action:pan-y;background:#ffffffe6;border:.22rem solid #7a4ab0;border-radius:1.4rem;padding:.6rem;display:flex;flex-direction:column;align-items:center;gap:.5rem;color:#33224a;overscroll-behavior:contain}
+#coin .nom.cote{left:20%}
+#coin .pan>*{flex:none}
+#coin .pan h3{margin:.1rem 0;font-size:1.3rem}
+#coin .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.6rem,1fr));gap:.55rem;width:100%}
+#coin .pan button{min-height:5.4rem;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.2rem;border-radius:1rem;line-height:1.1}
+#coin .pan button em{font-style:normal;font-size:2.1rem}
+#coin .pan button small{font-size:.72rem;font-weight:800}
+#coin .pan button i{font-style:normal;font-size:.68rem;color:#c07800}
+#coin .pan button img{width:3.6rem;height:3.6rem;object-fit:contain;pointer-events:none}
+#coin .pan button.mis{background:#d8ffd0;border-color:#2f9a40}
+#coin .pan button.non{opacity:.5;filter:grayscale(.8)}
+#coin .pan button.or{background:#fff3b0;border-color:#c08808}
+#coin .pan button.vise{outline:.3rem solid #ff8a20;outline-offset:.05rem;background:#fff3a0}
+#coin .onglets{display:flex;gap:.35rem;width:100%;justify-content:center}
+#coin .onglets button{min-height:3.6rem;flex:1;max-width:5.5rem}
+#coin .onglets button em{font-size:1.4rem}
+#coin .duo{display:flex;justify-content:center}#coin .pan button .duo img{width:1.6rem;height:1.6rem;margin:0 -.05rem}
+#coin .jauge{display:flex;align-items:center;gap:.5rem;width:90%}
+#coin .jauge span{font-size:1.5rem}#coin .jauge u{flex:1;height:.8rem;background:#e8d8f0;border-radius:1rem;overflow:hidden;text-decoration:none;display:block}
+#coin .jauge s{display:block;height:100%;background:linear-gradient(90deg,#ffb020,#ff5a9a)}#coin .jauge small{font-weight:800}
+#coin .etoiles{font-size:2rem;letter-spacing:.1rem}
+#coin .cadeau{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;align-items:center;width:100%;background:#fff3c0;border-radius:1rem;padding:.4rem}
+#coin .cadeau b{width:100%;text-align:center;font-size:1.2rem}
+#coin .cadeau button{min-width:8rem}#coin .cadeau img{width:4.4rem;height:4.4rem}
+#coin .fn{grid-template-columns:repeat(2,minmax(0,9rem));justify-content:center}
+@media(orientation:portrait){#coin .pan{left:.5rem;right:.5rem;width:auto;top:42%}#coin .nom.cote{left:58%}}
+#chasse{position:fixed;left:50%;top:.5rem;transform:translateX(-50%);z-index:25;display:flex;align-items:center;gap:.5rem;pointer-events:none;color:#33224a}
+#chasse>*{font-style:normal}
+#chasse:not(:empty){background:#fff8dcee;border:.18rem solid #a87818;border-radius:1.2rem;padding:.25rem .8rem;pointer-events:auto;cursor:pointer;white-space:nowrap}
+#chasse span{display:inline-block;font-size:1.3rem;color:#d04018}#chasse em{font-size:1.4rem}#chasse small{font-weight:900}#chasse i{font-size:.75rem;opacity:.75}
+body.incoin #chasse{display:none}
 </style></head><body>
 <canvas id="c"></canvas><div id="titlefx"><div class="embers"><i style="left:7%;animation-delay:-0.0s;animation-duration:5s"></i><i style="left:44%;animation-delay:-1.7s;animation-duration:6s"></i><i style="left:81%;animation-delay:-3.4s;animation-duration:7s"></i><i style="left:18%;animation-delay:-5.1s;animation-duration:8s"></i><i style="left:55%;animation-delay:-6.8s;animation-duration:5s"></i><i style="left:92%;animation-delay:-1.5s;animation-duration:6s"></i><i style="left:29%;animation-delay:-3.2s;animation-duration:7s"></i><i style="left:66%;animation-delay:-4.9s;animation-duration:8s"></i><i style="left:3%;animation-delay:-6.6s;animation-duration:5s"></i><i style="left:40%;animation-delay:-1.3s;animation-duration:6s"></i><i style="left:77%;animation-delay:-3.0s;animation-duration:7s"></i><i style="left:14%;animation-delay:-4.7s;animation-duration:8s"></i><i style="left:51%;animation-delay:-6.4s;animation-duration:5s"></i><i style="left:88%;animation-delay:-1.1s;animation-duration:6s"></i><i style="left:25%;animation-delay:-2.8s;animation-duration:7s"></i><i style="left:62%;animation-delay:-4.5s;animation-duration:8s"></i><i style="left:99%;animation-delay:-6.2s;animation-duration:5s"></i><i style="left:36%;animation-delay:-0.9s;animation-duration:6s"></i></div><div class="logo"><b>Lanternes</b><span>de Brume</span></div><p>90 créatures · 4 légendes · à deux</p></div><div id="ui"></div>
 <div id="touch"><div id="stick"><div id="knob"></div></div><button id="ta">A</button><button id="tm">⚙</button><button id="tbag" aria-label="Inventaire"></button></div>

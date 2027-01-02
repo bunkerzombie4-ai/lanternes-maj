@@ -369,6 +369,26 @@ body.incoin #puce{display:none!important}
 
 /* pendant une discussion, le bouton A reste sous le pouce */
 body.touch.nostick.indialog:not(.pad):not(.editing) #touch{display:block;position:relative;z-index:8}body.indialog #stick,body.indialog #tm,body.indialog #tbag{display:none}
+
+/* code secret : le texte à gauche, le pavé à droite */
+.panel.saisie{display:flex;gap:1.4rem;align-items:center;justify-content:center;width:max-content;max-width:96vw;max-height:96vh;overflow:auto}
+.saisie .gauche{display:flex;flex-direction:column;align-items:center;max-width:19rem}
+.saisie h2{font-size:1.15rem;margin:.2rem}
+.saisie p{margin:.3rem}
+.saisie .code span{border-radius:.7rem}
+.saisie button.s0{outline:.18rem solid #ffc44d}
+.pave{display:grid;grid-template-columns:repeat(3,4.2rem);gap:.45rem}
+.pave button{height:3.1rem;font-size:1.6rem;font-weight:700;border-radius:.9rem;background:#26395a;border:.14rem solid #5a78a8;color:#fff;touch-action:manipulation}
+.pave button.petit{font-size:1rem;background:#3a2a4a}
+.pave button:active{transform:scale(.93);background:#5a4420}
+.pave button.s0{border-color:#ffc44d;background:#5a4420}
+body.touch:not(.pad) .pave button.s0{background:#26395a;border-color:#5a78a8;outline:none}
+body.touch:not(.pad) .pave button.petit.s0{background:#3a2a4a}
+body.touch:not(.pad) .saisie .manette{display:none}
+.roule{display:flex;flex-direction:column;align-items:center;gap:.25rem}
+.roule button{width:3rem;height:2.3rem;font-size:1.1rem;border-radius:.6rem;background:#26395a;border:.14rem solid #5a78a8;color:#fff;touch-action:manipulation}
+.saisie .actions{display:flex;gap:.6rem}
+body.tall .panel.saisie{flex-direction:column;gap:.5rem}
 </style></head><body>
 <canvas id="c"></canvas><div id="titlefx"><div class="embers"><i style="left:7%;animation-delay:-0.0s;animation-duration:5s"></i><i style="left:44%;animation-delay:-1.7s;animation-duration:6s"></i><i style="left:81%;animation-delay:-3.4s;animation-duration:7s"></i><i style="left:18%;animation-delay:-5.1s;animation-duration:8s"></i><i style="left:55%;animation-delay:-6.8s;animation-duration:5s"></i><i style="left:92%;animation-delay:-1.5s;animation-duration:6s"></i><i style="left:29%;animation-delay:-3.2s;animation-duration:7s"></i><i style="left:66%;animation-delay:-4.9s;animation-duration:8s"></i><i style="left:3%;animation-delay:-6.6s;animation-duration:5s"></i><i style="left:40%;animation-delay:-1.3s;animation-duration:6s"></i><i style="left:77%;animation-delay:-3.0s;animation-duration:7s"></i><i style="left:14%;animation-delay:-4.7s;animation-duration:8s"></i><i style="left:51%;animation-delay:-6.4s;animation-duration:5s"></i><i style="left:88%;animation-delay:-1.1s;animation-duration:6s"></i><i style="left:25%;animation-delay:-2.8s;animation-duration:7s"></i><i style="left:62%;animation-delay:-4.5s;animation-duration:8s"></i><i style="left:99%;animation-delay:-6.2s;animation-duration:5s"></i><i style="left:36%;animation-delay:-0.9s;animation-duration:6s"></i></div><div class="logo"><b>Lanternes</b><span>de Brume</span></div><p>90 créatures · 4 légendes · à deux</p></div><div id="ui"></div>
 <div id="touch"><div id="stick"><div id="knob"></div></div><button id="ta">A</button><button id="tm">⚙</button><button id="tbag" aria-label="Inventaire"></button></div>

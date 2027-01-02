@@ -1,0 +1,22 @@
+name: Envoi de l'APK vers itch.io
+on:
+  push:
+    branches: [apk-itch]
+permissions:
+  contents: read
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Envoyer l'APK
+        run: |
+          cat apk.part-* > Lanternes-de-Brume.apk
+          sha256sum -c apk.sha256
+          curl -fsSL -o /tmp/butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q /tmp/butler.zip -d /tmp/butler-bin
+          chmod +x /tmp/butler-bin/butler
+          /tmp/butler-bin/butler push Lanternes-de-Brume.apk bunkzom/lanterne:android --userversion 1.18
+          /tmp/butler-bin/butler status bunkzom/lanterne

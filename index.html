@@ -389,6 +389,12 @@ body.touch:not(.pad) .saisie .manette{display:none}
 .roule button{width:3rem;height:2.3rem;font-size:1.1rem;border-radius:.6rem;background:#26395a;border:.14rem solid #5a78a8;color:#fff;touch-action:manipulation}
 .saisie .actions{display:flex;gap:.6rem}
 body.tall .panel.saisie{flex-direction:column;gap:.5rem}
+
+/* monter sur son compagnon */
+#tmount{position:fixed;right:9.6rem;bottom:1.6rem;width:64px;height:64px;border-radius:50%;border:2px solid #fff8;background:#3f8a5acc;color:#fff;font-size:1.9rem;transform:scale(var(--tsize,1));touch-action:manipulation}
+#tmount[hidden]{display:none}
+body.lefty #tmount{right:auto;left:9.6rem}
+body.inbattle #tmount,body.pad #tmount,body.nostick #tmount,body.panel-open #tmount,body.indialog #tmount,body:not(.touch) #tmount{display:none!important}
 </style></head><body>
 <canvas id="c"></canvas><div id="titlefx"><div class="embers"><i style="left:7%;animation-delay:-0.0s;animation-duration:5s"></i><i style="left:44%;animation-delay:-1.7s;animation-duration:6s"></i><i style="left:81%;animation-delay:-3.4s;animation-duration:7s"></i><i style="left:18%;animation-delay:-5.1s;animation-duration:8s"></i><i style="left:55%;animation-delay:-6.8s;animation-duration:5s"></i><i style="left:92%;animation-delay:-1.5s;animation-duration:6s"></i><i style="left:29%;animation-delay:-3.2s;animation-duration:7s"></i><i style="left:66%;animation-delay:-4.9s;animation-duration:8s"></i><i style="left:3%;animation-delay:-6.6s;animation-duration:5s"></i><i style="left:40%;animation-delay:-1.3s;animation-duration:6s"></i><i style="left:77%;animation-delay:-3.0s;animation-duration:7s"></i><i style="left:14%;animation-delay:-4.7s;animation-duration:8s"></i><i style="left:51%;animation-delay:-6.4s;animation-duration:5s"></i><i style="left:88%;animation-delay:-1.1s;animation-duration:6s"></i><i style="left:25%;animation-delay:-2.8s;animation-duration:7s"></i><i style="left:62%;animation-delay:-4.5s;animation-duration:8s"></i><i style="left:99%;animation-delay:-6.2s;animation-duration:5s"></i><i style="left:36%;animation-delay:-0.9s;animation-duration:6s"></i></div><div class="logo"><b>Lanternes</b><span>de Brume</span></div><p>90 créatures · 4 légendes · à deux</p></div><div id="ui"></div>
 <div id="touch"><div id="stick"><div id="knob"></div></div><button id="ta">A</button><button id="tm">⚙</button><button id="tbag" aria-label="Inventaire"></button></div>
